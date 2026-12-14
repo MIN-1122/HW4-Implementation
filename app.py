@@ -82,6 +82,10 @@ def product_detail(productid):
 def not_found(_):
     return render_template("base.html", notfound=True), 404
 
-
+'''
 if __name__ == "__main__":
     app.run(debug=True)
+'''
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
