@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_cards.html" import product_cards %}
+{% block title %}搜尋商品 - 線上購物系統{% endblock %}
+{% block content %}
+<h1>搜尋商品</h1>
+{% if result is none %}
+  <p class="hint">請在上方搜尋欄輸入關鍵字。</p>
+{% else %}
+  <h2>「{{ keyword }}」的搜尋結果</h2>
+  {% if result.resultList %}
+    <p class="hint">共 {{ result.resultList|length }} 筆</p>
+    {{ product_cards(result.resultList, request.full_path) }}
+  {% else %}
+    <p class="notice">{{ result.resultText }}</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

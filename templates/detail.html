@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ r.info.name }} - 線上購物系統{% endblock %}
+{% block content %}
+<p><a class="back" href="{{ back if back and back.startswith('/') else url_for('home') }}">← 返回商品清單</a></p>
+<section class="detail">
+  <div class="big-thumb" style="background:{{ r.info.color }}">{{ r.info.icon }}</div>
+  <div class="info">
+    <h1>{{ r.info.name }}</h1>
+    <div class="price big">NT$ {{ '{:,}'.format(r.info.price) }}</div>
+    <table>
+      <tr><th>分類</th><td>{{ r.info.category }}</td></tr>
+      <tr><th>材質</th><td>{{ r.info.material }}</td></tr>
+      <tr><th>規格</th><td>{{ r.info.spec }}</td></tr>
+      <tr><th>庫存</th>
+        <td>
+          {% if r.inStock %}
+            <span class="badge ok">尚有存貨(剩 {{ r.info.stock }} 件)</span>
+          {% else %}
+            <span class="badge out">目前缺貨</span>
+          {% endif %}
+        </td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>買家評論
+    {% if r.avg %}<span class="avg">★ {{ r.avg }} / 5({{ r.reviews|length }} 則)</span>{% endif %}
+  </h2>
+  {% if r.reviews %}
+    <ul class="reviews">
+      {% for v in r.reviews %}
+      <li><b>{{ v.reviewer }}</b> <span class="stars">{{ '★' * v.rating }}{{ '☆' * (5 - v.rating) }}</span>
+        <p>{{ v.content }}</p></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="notice">此商品目前沒有評論</p>
+  {% endif %}
+</section>
+{% endblock %}

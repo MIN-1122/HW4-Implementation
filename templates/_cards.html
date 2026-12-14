@@ -1,0 +1,11 @@
+{% macro product_cards(items, back) %}
+<div class="grid">
+  {% for p in items %}
+  <a class="card" href="{{ url_for('product_detail', productid=p.id, back=back) }}">
+    <div class="thumb" style="background:{{ p.color }}">{{ p.icon }}</div>
+    <div class="name">{{ p.name }}</div>
+    <div class="price">NT$ {{ '{:,}'.format(p.price) }}</div>
+  </a>
+  {% endfor %}
+</div>
+{% endmacro %}

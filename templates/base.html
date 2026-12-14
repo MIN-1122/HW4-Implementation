@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}線上購物系統{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="{{ url_for('home') }}">🛒 線上購物系統</a>
+  <form class="searchbar" action="{{ url_for('search_page') }}" method="get">
+    <input type="text" name="q" value="{{ keyword or '' }}" placeholder="輸入商品關鍵字,例如:置物櫃">
+    <button type="submit">搜尋</button>
+  </form>
+  <nav class="user">
+    {% if current_user %}<span>👤 {{ current_user }}</span><a href="{{ url_for('logout') }}">登出</a>
+    {% else %}<a href="{{ url_for('login_page') }}">會員登入</a>{% endif %}
+  </nav>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}
+    <p class="flash {{ cat }}">{{ m }}</p>
+  {% endfor %}{% endwith %}
+  {% if notfound %}
+    <p class="notice">找不到這個頁面。<a href="{{ url_for('home') }}">回首頁</a></p>
+  {% else %}{% block content %}{% endblock %}{% endif %}
+</main>
+</body>
+</html>
